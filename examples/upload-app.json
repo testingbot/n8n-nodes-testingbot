@@ -1,0 +1,86 @@
+{
+  "name": "TestingBot: upload an app from a URL and get its tb:// URL",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b99626ab-a89a-522f-9743-296702d0c030",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "url": "https://testingbot.com/appium/sample.apk",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "40bd6f5b-7d3b-5c53-9238-7a4919c5462b",
+      "name": "Download APK"
+    },
+    {
+      "parameters": {
+        "resource": "storage",
+        "operation": "upload",
+        "source": "binary",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "sample.apk"
+        }
+      },
+      "type": "n8n-nodes-testingbot.testingBot",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "id": "23e77af4-50e7-52a8-89bb-f4c654b5ad06",
+      "name": "Upload app to TestingBot"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Download APK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download APK": {
+      "main": [
+        [
+          {
+            "node": "Upload app to TestingBot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

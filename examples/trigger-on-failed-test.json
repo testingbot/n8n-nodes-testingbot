@@ -1,0 +1,52 @@
+{
+  "name": "TestingBot: react to failed tests",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "failedOnly": true
+        }
+      },
+      "type": "n8n-nodes-testingbot.testingBotTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f82348a8-2e5c-568e-8ae1-90cf6199b420",
+      "name": "On failed test",
+      "webhookId": "0b6f2c9e-4f7a-4c55-9a38-6f1d2b7c8e01"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "402171d1-535e-5658-88e6-bfb68db041b7",
+      "name": "Handle failed test"
+    }
+  ],
+  "connections": {
+    "On failed test": {
+      "main": [
+        [
+          {
+            "node": "Handle failed test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

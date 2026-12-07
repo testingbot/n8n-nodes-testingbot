@@ -1,0 +1,84 @@
+{
+  "name": "TestingBot: mark the latest test in a build as passed",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b99626ab-a89a-522f-9743-296702d0c030",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "resource": "test",
+        "operation": "getAll",
+        "limit": 1,
+        "filters": {
+          "build": "nightly"
+        }
+      },
+      "type": "n8n-nodes-testingbot.testingBot",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "97d6d22f-5772-5285-8ac1-a749724c0165",
+      "name": "Get latest test in build"
+    },
+    {
+      "parameters": {
+        "resource": "test",
+        "operation": "update",
+        "testId": "={{ $json.session_id }}",
+        "updateFields": {
+          "success": "passed",
+          "statusMessage": "Marked as passed by n8n"
+        }
+      },
+      "type": "n8n-nodes-testingbot.testingBot",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "id": "251ea3eb-c593-576d-8b2b-73675647c461",
+      "name": "Mark test as passed"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Get latest test in build",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get latest test in build": {
+      "main": [
+        [
+          {
+            "node": "Mark test as passed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

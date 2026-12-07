@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-testingbot.testingBot",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/testingbot/n8n-nodes-testingbot#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/testingbot/n8n-nodes-testingbot#readme"
+			}
+		]
+	}
+}
